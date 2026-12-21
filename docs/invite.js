@@ -9,7 +9,17 @@ if (brideFirst) html.dataset.side = 'bride';
 let hindi = options.get('lang') === 'hi';
 const t = (en,hi) => hindi ? hi : en;
 const names = () => brideFirst ? t(['Priya','Akash'],['प्रिया','आकाश']) : t(['Akash','Priya'],['आकाश','प्रिया']);
-const recipientNumbers = brideFirst ? ['9255480786','7015960709','9991748940'] : ['9416443341','9416065946'];
+const recipientNumbers = brideFirst ? ['9255480786','7015960709','9991748940'] : ['9416443341','9416065946','9466323469','9812477177'];
+const recipientContacts = brideFirst ? [
+  { name: 'Arun Rohilla', hi: 'अरुण रोहिल्ला', phone: '9255480786' },
+  { name: 'Aman Rohilla', hi: 'अमन रोहिल्ला', phone: '7015960709' },
+  { name: 'Tarun Rohilla', hi: 'तरुण रोहिल्ला', phone: '9991748940' }
+] : [
+  { name: 'Babu Lal Verma', hi: 'बाबू लाल वर्मा', phone: '9416443341' },
+  { name: 'Tribhuwan Verma', hi: 'त्रिभुवन वर्मा', phone: '9416065946' },
+  { name: 'Sanjay Verma', hi: 'संजय वर्मा', phone: '9466323469' },
+  { name: 'Ajay Verma', hi: 'अजय वर्मा', phone: '9812477177' }
+];
 const formatted = n => '+91 '+n.slice(0,5)+' '+n.slice(5);
 const family = () => brideFirst ? t('Rohilla','रोहिल्ला') : t('Lakhmara','लखमारा');
 const inviteURL = bride => {
@@ -20,6 +30,11 @@ const inviteURL = bride => {
 };
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 if (brideFirst) {
+  const intro=$('#familiesIntro');
+  if(intro){
+    intro.innerHTML='We would love to have you and your family with us as we take our seven vows.';
+    intro.dataset.hi='अपने परिवारों के साथ हम आपको हमारे विवाह का साक्षी बनने और हमें आशीर्वाद देने के लिए आमंत्रित करते हैं।';
+  }
   $('.pair').prepend($('.bride'));
   $('.pair').append($('.groom'));
   $('.seal').innerHTML='P<span>&amp;</span>A';
@@ -44,7 +59,31 @@ function languages(){
   $$('.close').forEach(el=>el.ariaLabel=t('Close','बंद करें'));
   $$('.moment').forEach((el,i)=>el.ariaLabel=t('View ','देखें ')+photoNames()[i]);
   $('#linkFeedback').textContent=''; $('#manualLink').hidden=true;
-  drawCalendar(); updateTimer(); musicState();
+  renderRSVP(); drawCalendar(); updateTimer(); musicState();
+}
+function renderRSVP(){
+  const list=$('#rsvpList');
+  if(!list)return;
+  const pairEn=brideFirst?'Priya & Akash':'Akash & Priya';
+  const pairHi=brideFirst?'प्रिया एवं आकाश':'आकाश एवं प्रिया';
+  list.innerHTML=recipientContacts.map(c=>{
+    const displayName=t(c.name,c.hi);
+    const readyMsg=t(
+      'Namaste '+c.name+', we received the wedding invitation for '+pairEn+' (18 January 2027, C.L. Farms, Narnaul). Warm regards!',
+      'नमस्ते '+c.hi+', हमें '+pairHi+' के शुभ विवाह (18 जनवरी 2027, सी. एल. फार्म्स, नारनौल) का निमंत्रण प्राप्त हुआ। सादर!'
+    );
+    const waHref='https://wa.me/91'+c.phone+'?text='+encodeURIComponent(readyMsg);
+    return '<div class="rsvp-person">'+
+      '<div class="rsvp-person-info">'+
+        '<span class="rsvp-person-name">'+displayName+'</span>'+
+        '<span class="rsvp-person-num">'+formatted(c.phone)+'</span>'+
+      '</div>'+
+      '<div class="rsvp-person-actions">'+
+        '<a class="rsvp-btn call" href="tel:+91'+c.phone+'"><svg class="icon"><use href="#phone"/></svg><span>'+t('Call','कॉल')+'</span></a>'+
+        '<a class="rsvp-btn wa" href="'+waHref+'" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#chat"/></svg><span>'+t('WhatsApp','व्हाट्सऐप')+'</span></a>'+
+      '</div>'+
+    '</div>';
+  }).join('');
 }
 $$('.lang').forEach(btn=>btn.addEventListener('click',()=>{
   hindi=!hindi; languages();
@@ -503,7 +542,7 @@ function prepareReveal(){
     ['.moments .ornament,.moments .title',0,.1,''],
     ['.venue .arch',0,.05,'fx-zoom'],
     ['.venue-info > *',0,.09,''],
-    ['.reply .rsvp-heading,.reply .rsvp-names',0,.1,''],
+    ['.reply .rsvp-heading,.reply .rsvp-list',0,.1,''],
     ['footer > *',0,.1,'']
   ];
   for(const [selector,base,step,variant] of groups){
