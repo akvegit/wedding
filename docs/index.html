@@ -69,15 +69,26 @@
           <g id="jewel"></g>
         </svg>
       </span>
-      <span class="cue"><span data-hi="मोती खींचें">Pull the pearls</span>
+      <span class="cue"><span data-hi="खोलने के लिए दबाएँ या खींचें">Tap or pull to open</span>
       <svg viewBox="0 0 30 18" width="30" height="18" aria-hidden="true"><path d="m6 3 9 6 9-6m-16 6 7 5 7-5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" fill="none"/></svg></span>
     </button>
   </div>
   <div class="cover-controls"><button class="small lang" type="button" lang="hi">हिन्दी</button><button class="small" id="skip" type="button" data-hi="सीधे खोलें">Skip intro</button></div>
+  <canvas id="goldDust" class="fx-canvas" aria-hidden="true"></canvas>
+  <div class="golden-glow" id="goldenGlow" aria-hidden="true"></div>
 </section>
 <main id="invitation" inert>
   <header class="reveal" id="welcome" tabindex="-1">
     <picture class="scenery"><source media="(max-aspect-ratio: 999/1000)" srcset="assets/couple-phone.webp"><img src="assets/couple.webp" alt="" fetchpriority="high"></picture>
+    <div class="living-scene" aria-hidden="true">
+      <div class="clouds"><span></span><span></span><span></span></div>
+      <div class="water-shimmer"></div>
+      <div class="dupatta-breeze"></div>
+      <div class="diyas">
+        <i class="d1"></i><i class="d2"></i><i class="d3"></i>
+        <i class="d4"></i><i class="d5"></i><i class="d6"></i>
+      </div>
+    </div>
     <div class="greeting">
       <p class="invocation" lang="hi">॥ श्री गणेशाय नमः ॥</p>
       <p class="overline" data-hi="सादर निमंत्रण">Together with our families</p>
