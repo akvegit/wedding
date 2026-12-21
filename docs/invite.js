@@ -34,7 +34,6 @@ function languages(){
   $$('.second').forEach(el=>el.textContent=second);
   $$('.amp').forEach(el=>el.textContent=t('&','एवं'));
   document.title=first+t(' & ',' एवं ')+second+t(' · 18 January 2027',' · 18 जनवरी 2027');
-  $('#family-name').textContent=brideFirst?t('Rohilla family','रोहिल्ला परिवार'):t('Lakhmara family','लखमारा परिवार');
   $('#sign').textContent=brideFirst?t('The Rohilla & Lakhmara families','रोहिल्ला एवं लखमारा परिवार'):t('The Lakhmara & Rohilla families','लखमारा एवं रोहिल्ला परिवार');
   $('#switchSide').href=inviteURL(!brideFirst);
   $('#switchSide').textContent=brideFirst?t('Groom’s invitation','वर पक्ष का निमंत्रण'):t('Bride’s invitation','वधू पक्ष का निमंत्रण');
@@ -585,13 +584,6 @@ viewer.addEventListener('keydown',e=>{
 let x0=0;
 $('.photo').ontouchstart=e=>{x0=e.touches[0].clientX};
 $('.photo').ontouchend=e=>{let delta=e.changedTouches[0].clientX-x0;if(Math.abs(delta)>50)showPhoto(photoIndex+(delta<0?1:-1))};
-// Family contact phone numbers
-for(const phone of recipientNumbers){
-  const a=document.createElement('a');
-  a.href='tel:+91'+phone;
-  a.innerHTML='<svg class="icon"><use href="#phone"/></svg>'+formatted(phone);
-  $('#phones').append(a);
-}
 async function copyText(value,node,fallback){
   try{await navigator.clipboard.writeText(value);node.textContent=t('Copied','कॉपी हो गया')}
   catch(err){
