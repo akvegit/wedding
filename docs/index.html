@@ -171,38 +171,6 @@
   <section class="reply section" id="rsvp">
     <p class="rsvp-heading" data-hi="स्नेह निमंत्रण · R.S.V.P.">RSVP</p>
     <p class="rsvp-names" data-hi="त्रिभुवन वर्मा, संजय वर्मा, अजय वर्मा">Tribhuwan Verma, Sanjay Verma, Ajay Verma</p>
-    <h2 class="title" data-hi="आपका उत्तर">Your <em>reply</em></h2>
-    <form id="reply" class="paper">
-      <h3 class="banner"><span data-hi="नमस्ते">Dear</span> <span class="first">Akash</span> <span data-hi="और">&amp;</span> <span class="second">Priya</span></h3>
-      <div class="fields">
-        <label for="guest" data-hi="आपका नाम">Your name</label>
-        <input id="guest" name="guest" type="text" autocomplete="name" maxlength="80" required pattern=".*\S.*">
-        <fieldset>
-          <legend data-hi="क्या आप पधारेंगे?">Will you join us?</legend>
-          <div class="options">
-            <label><input type="radio" value="yes" checked name="going"><span data-hi="जी, ज़रूर">Yes, gladly</span></label>
-            <label><input type="radio" value="no" name="going"><span data-hi="आना संभव नहीं">With regrets</span></label>
-          </div>
-        </fieldset>
-        <div id="attendance">
-          <label for="guests" data-hi="आपको मिलाकर कुल मेहमान">Guests including you</label>
-          <div class="stepper"><button type="button" data-step="-1" aria-label="One fewer guest">−</button><input type="number" min="1" max="99" inputmode="numeric" required id="guests" value="1"><button type="button" data-step="1" aria-label="One more guest">+</button></div>
-          <fieldset id="joins">
-            <legend data-hi="किन कार्यक्रमों में शामिल होंगे?">Which celebrations?</legend>
-            <div class="checks">
-              <label><input type="checkbox" checked><span data-hi="प्रीति भोज">Dinner</span></label>
-              <label><input type="checkbox" checked><span data-hi="बारात स्वागत">Reception of Barat</span></label>
-              <label><input type="checkbox" checked><span data-hi="फेरे">Phere</span></label>
-              <label class="bride-only"><input type="checkbox" checked><span data-hi="विदाई">Vidai</span></label>
-            </div>
-          </fieldset>
-        </div>
-        <label for="wish" data-hi="आपकी शुभकामनाएँ (वैकल्पिक)">A wish for us <em>(optional)</em></label>
-        <textarea maxlength="400" id="wish" rows="2"></textarea>
-        <button class="action" type="submit" data-hi="अपना उत्तर देखें">Preview reply</button>
-        <p class="note" data-hi="उत्तर देखने के बाद आप इसे व्हाट्सऐप पर भेज सकते हैं।">You’ll review your reply before sending it on WhatsApp.</p>
-      </div>
-    </form>
     <footer><div class="ornament"><svg><use href="#lotus"/></svg></div>
       <p data-hi="आपके स्वागत के लिए उत्सुक">With love from</p>
       <strong id="sign">The Lakhmara &amp; Rohilla families</strong>
@@ -244,17 +212,6 @@
   <p data-hi="सोमवार, 18 जनवरी 2027">Monday, 18 January 2027</p>
   <a class="action" id="googleCal" target="_blank" rel="noopener noreferrer" data-hi="गूगल कैलेंडर खोलें">Open Google Calendar</a>
   <a class="line-link" id="ical" download="Akash-Priya-Wedding.ics" data-hi="कैलेंडर फ़ाइल डाउनलोड करें (.ics)">Download calendar file (.ics)</a>
-</dialog>
-<dialog id="preview" aria-labelledby="replyTitle">
-  <form method="dialog"><button type="submit" aria-label="Close preview" class="close"><svg class="icon"><use href="#close"/></svg></button></form>
-  <h2 id="replyTitle" data-hi="आपका उत्तर">Your reply</h2>
-  <p id="msg"></p>
-  <label for="recipient" id="sendTo">Send to the Lakhmara family</label>
-  <div class="select-wrap"><select id="recipient"></select></div>
-  <a id="send" class="action" rel="noopener noreferrer" target="_blank"><svg class="icon"><use href="#chat"/></svg><span data-hi="व्हाट्सऐप खोलें">Open WhatsApp</span></a>
-  <p class="note" data-hi="उत्तर पहुँचाने के लिए व्हाट्सऐप में भेजें दबाएँ।">Tap Send in WhatsApp to deliver your reply.</p>
-  <div class="menu-tools"><button id="edit" data-hi="बदलाव करें">Edit reply</button><button id="copy" data-hi="कॉपी करें">Copy reply</button></div>
-  <p class="feedback" id="msgFeedback" role="status"></p>
 </dialog>
 <dialog id="viewer" aria-label="Little moments">
   <form method="dialog"><button type="submit" aria-label="Close photo" class="close"><svg class="icon"><use href="#close"/></svg></button></form>

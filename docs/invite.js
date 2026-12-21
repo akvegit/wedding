@@ -36,19 +36,16 @@ function languages(){
   document.title=first+t(' & ',' एवं ')+second+t(' · 18 January 2027',' · 18 जनवरी 2027');
   $('#family-name').textContent=brideFirst?t('Rohilla family','रोहिल्ला परिवार'):t('Lakhmara family','लखमारा परिवार');
   $('#sign').textContent=brideFirst?t('The Rohilla & Lakhmara families','रोहिल्ला एवं लखमारा परिवार'):t('The Lakhmara & Rohilla families','लखमारा एवं रोहिल्ला परिवार');
-  $('#sendTo').textContent=t('Send to the '+family()+' family',family()+' परिवार को भेजें');
   $('#switchSide').href=inviteURL(!brideFirst);
   $('#switchSide').textContent=brideFirst?t('Groom’s invitation','वर पक्ष का निमंत्रण'):t('Bride’s invitation','वधू पक्ष का निमंत्रण');
   $('#pull').ariaLabel=t('Tap or pull to open your invitation','निमंत्रण खोलने के लिए दबाएँ या खींचें');
   $('#navOpen').ariaLabel=t('Invitation menu','मेन्यू खोलें');
   $('#month').ariaLabel=t('January 2027, Monday the 18th marked with a heart','सोमवार, 18 जनवरी 2027');
-  $('#guests').ariaLabel=t('Guests including you','आपको मिलाकर कुल मेहमान');
   $('#menu').ariaLabel=t('Invitation menu','निमंत्रण मेन्यू');
   $$('.close').forEach(el=>el.ariaLabel=t('Close','बंद करें'));
-  $$('[data-step]').forEach((el,i)=>el.ariaLabel=i?t('One more guest','एक अतिथि जोड़ें'):t('One fewer guest','एक अतिथि घटाएँ'));
   $$('.moment').forEach((el,i)=>el.ariaLabel=t('View ','देखें ')+photoNames()[i]);
   $('#linkFeedback').textContent=''; $('#manualLink').hidden=true;
-  drawCalendar(); updateTimer(); musicState(); syncAttendance();
+  drawCalendar(); updateTimer(); musicState();
 }
 $$('.lang').forEach(btn=>btn.addEventListener('click',()=>{
   hindi=!hindi; languages();
@@ -506,8 +503,7 @@ function prepareReveal(){
     ['.moments .ornament,.moments .title',0,.1,''],
     ['.venue .arch',0,.05,'fx-zoom'],
     ['.venue-info > *',0,.09,''],
-    ['.reply .rsvp-heading,.reply .rsvp-names,.reply .title',0,.1,''],
-    ['.paper',.08,0,'fx-zoom'],
+    ['.reply .rsvp-heading,.reply .rsvp-names',0,.1,''],
     ['footer > *',0,.1,'']
   ];
   for(const [selector,base,step,variant] of groups){
@@ -589,55 +585,13 @@ viewer.addEventListener('keydown',e=>{
 let x0=0;
 $('.photo').ontouchstart=e=>{x0=e.touches[0].clientX};
 $('.photo').ontouchend=e=>{let delta=e.changedTouches[0].clientX-x0;if(Math.abs(delta)>50)showPhoto(photoIndex+(delta<0?1:-1))};
-// Guest reply stays on the device until the guest chooses WhatsApp.
-const guestCount=$('#guests'),form=$('#reply'),checklist=$$('#joins input');
-const attending=()=>form.elements.going.value==='yes';
-function syncAttendance(){
-  $('#attendance').hidden=!attending();
-  guestCount.disabled=!attending();
-  checklist.forEach(c=>c.disabled=!attending()||(!brideFirst&&c.closest('.bride-only')));
-  $('#joins').disabled=!attending();
-  checklist[0].setCustomValidity(attending()&&!checklist.some(c=>c.checked&&!c.disabled)?t('Select at least one celebration.','कम से कम एक कार्यक्रम चुनें।'):'');
-  $('[data-step="-1"]').disabled=guestCount.valueAsNumber<=1;
-  $('[data-step="1"]').disabled=guestCount.valueAsNumber>=99;
-  $('#guest').setCustomValidity($('#guest').value&&!$('#guest').value.trim()?t('Please enter your name.','कृपया अपना नाम लिखें।'):'');
-}
-form.addEventListener('input',syncAttendance);
-form.addEventListener('change',syncAttendance);
-$$('[data-step]').forEach(btn=>btn.onclick=()=>{
-  guestCount.value=Math.max(1,Math.min(99,Math.round(Number(guestCount.value)||1)+Number(btn.dataset.step)));
-  syncAttendance();
-});
+// Family contact phone numbers
 for(const phone of recipientNumbers){
   const a=document.createElement('a');
   a.href='tel:+91'+phone;
   a.innerHTML='<svg class="icon"><use href="#phone"/></svg>'+formatted(phone);
   $('#phones').append(a);
-  $('#recipient').append(new Option(formatted(phone),phone));
 }
-function setDestination(){
-  $('#send').href='https://wa.me/91'+$('#recipient').value+'?text='+encodeURIComponent($('#msg').textContent);
-}
-$('#recipient').onchange=setDestination;
-form.onsubmit=e=>{
-  e.preventDefault();
-  const guests=guestCount.valueAsNumber,guest=$('#guest').value.trim(),wish=$('#wish').value.trim();
-  const greeting=t('Dear ','नमस्ते ')+names().join(t(' & ',' एवं '))+',';
-  const yes= guests>1?t('We’re delighted to join you on 18 January 2027.','18 जनवरी 2027 को हम सपरिवार अवश्य आएँगे।'):t('I’m delighted to join you on 18 January 2027.','18 जनवरी 2027 को मेरी उपस्थिति निश्चित है।');
-  const no=t('I’m sorry to miss your wedding on 18 January 2027. Sending you both my warmest wishes.','क्षमा करें, 18 जनवरी 2027 को आना संभव नहीं होगा। आप दोनों को हार्दिक शुभकामनाएँ।');
-  let msg=[greeting,'',attending()?yes:no];
-  if(attending()){
-    const celebrations=checklist.filter(c=>c.checked&&!c.disabled).map(c=>c.nextElementSibling.textContent);
-    msg.push(t('Guests including me · ','कुल मेहमान · ')+guests,celebrations.join(', '));
-  }
-  if(wish)msg.push('',wish);
-  msg.push('',guest);
-  $('#msg').textContent=msg.join('\n');
-  setDestination();
-  $('#msgFeedback').textContent='';
-  $('#preview').showModal();
-};
-$('#edit').onclick=()=>{$('#preview').close();$('#guest').focus()};
 async function copyText(value,node,fallback){
   try{await navigator.clipboard.writeText(value);node.textContent=t('Copied','कॉपी हो गया')}
   catch(err){
@@ -647,7 +601,6 @@ async function copyText(value,node,fallback){
     node.textContent=t('Select Copy on your device.','अपने उपकरण पर कॉपी चुनें।');
   }
 }
-$('#copy').onclick=()=>copyText($('#msg').textContent,$('#msgFeedback'),$('#msg'));
 $('#copyInvite').onclick=()=>copyText(inviteURL(brideFirst),$('#linkFeedback'),$('#manualLink'));
 $('#navOpen').onclick=()=>{$('#linkFeedback').textContent='';$('#manualLink').hidden=true;$('#menu').showModal()};
 $$('[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
