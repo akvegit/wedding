@@ -260,11 +260,12 @@ window.addEventListener('keydown',e=>{
 const ceremony=Date.parse('2027-01-18T19:15:00+05:30');
 function drawCalendar(){
   const weekdays=t(['Su','Mo','Tu','We','Th','Fr','Sa'],['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि']);
-  let grid=weekdays.map(day=>'<b>'+day+'</b>').join('');
+  let grid=weekdays.map((day,i)=>'<b style="--d:'+i+'">'+day+'</b>').join('');
   const initial=new Date(Date.UTC(2027,0,1)).getUTCDay();
   grid+='<span></span>'.repeat(initial);
   for(let d=1;d<=31;d++){
-    grid+=d===18?'<span class="chosen"><svg viewBox="0 0 56 53"><path d="M28 48C16 38 3 29 3 16C3 3 19-2 28 11C37-2 53 3 53 16C53 29 41 38 28 48Z"/></svg>18</span>':'<span>'+d+'</span>';
+    const idx=d+6;
+    grid+=d===18?'<span class="chosen" style="--d:'+idx+'"><svg viewBox="0 0 56 53"><path d="M28 48C16 38 3 29 3 16C3 3 19-2 28 11C37-2 53 3 53 16C53 29 41 38 28 48Z"/></svg><em>18</em></span>':'<span style="--d:'+idx+'">'+d+'</span>';
   }
   $('#month').innerHTML=grid;
   const summary=names().join(t(' & ',' एवं '))+t(' · Wedding',' · शुभ विवाह');
