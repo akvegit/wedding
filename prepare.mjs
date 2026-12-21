@@ -39,7 +39,7 @@ const bride = groom
 function checkLink(folder, path) {
   if (/^https:/.test(path)) return;
   assert(!path.startsWith('/'), 'Use a path relative to the page for ' + path);
-  const filename = join(folder, path);
+  const filename = join(folder, path.split('?')[0]);
   if (path.endsWith('/')) {
     if (filename === join(brideDir, '/')) return; // Written below.
     assert(existsSync(join(filename, 'index.html')), path);
