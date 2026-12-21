@@ -143,7 +143,7 @@ html.sealed{scroll-behavior:auto}
 .overline{font:500 .74rem/1.5 var(--sans);text-transform:uppercase;letter-spacing:.26em;color:var(--gold)}
 .greeting .overline{font-size:clamp(.68rem,1.42dvh,.98rem)}
 .invitation-line{font:italic 400 clamp(1.12rem,3dvh,2.05rem)/1.2 var(--serif);color:#6a283c;margin-top:-.08em}
-.greeting .when{margin-top:1.35dvh;font-size:clamp(.82rem,1.95dvh,1.25rem)}
+.greeting .when{margin-top:1.35dvh;font-size:clamp(.78rem,1.82dvh,1.16rem);flex-wrap:wrap;padding-inline:1rem;row-gap:.35em}
 .explore{position:absolute;bottom:var(--bottom);left:50%;transform:translateX(-50%);white-space:nowrap;min-height:2.85rem;padding-inline:1.6rem}
 .explore:hover{transform:translate(-50%,-2px)}
 @media(max-aspect-ratio:999/1000){
@@ -322,6 +322,8 @@ html.sealed{scroll-behavior:auto}
 }
 .events h2,.moments h2{margin-top:.75rem}
 .events-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8rem;margin:3.8rem 0 2.5rem}
+html:not([data-side="bride"]) .bride-only{display:none!important}
+html:not([data-side="bride"]) .events-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:58rem;margin-inline:auto}
 .events article{color:#1d5a57;transition:transform .4s var(--ease)}
 .events article:hover{transform:translateY(-4px)}
 .events article:nth-child(2){color:#8e2a4b;--i:1}
@@ -402,8 +404,27 @@ html.sealed{scroll-behavior:auto}
 .reply:before,.reply:after{content:'';position:absolute;inset:12px;border:1px solid #ddb77970;pointer-events:none}
 .reply:after{inset:18px;border:1px dotted #ddb77955}
 .reply .overline,.reply .ornament{color:#e6c893}
+.rsvp-heading{
+  font:500 clamp(2.15rem,4.4vw,3.4rem)/1.12 var(--serif);
+  letter-spacing:.26em;text-indent:.26em;
+  color:#f7e2b5;text-transform:uppercase;
+  margin-bottom:.45rem;
+  text-shadow:0 2px 16px #3a001455
+}
+.rsvp-names{
+  font:500 clamp(.92rem,1.45vw,1.14rem)/1.65 var(--sans);
+  letter-spacing:.14em;text-transform:uppercase;
+  color:#fdf2dd;
+  max-width:46rem;margin:.2rem auto 1.35rem;
+  padding-inline:.5rem;text-wrap:balance;
+}
+.rsvp-names::after{
+  content:"";display:block;width:5.5rem;height:1px;
+  margin:1.15rem auto 0;
+  background:linear-gradient(90deg,transparent,#e6c893,transparent)
+}
 .reply .title,.reply .title em{color:#fdf4e3}
-.reply .title{margin-top:.6rem}
+.reply .title{margin-top:.35rem}
 .paper,dialog{
   background-color:#fcf8f2;
   background-image:linear-gradient(135deg,#ffffff90,transparent 55%,#f6e4dc40);
@@ -485,7 +506,7 @@ dialog .line-link{display:flex;width:fit-content;margin:auto}
 #photo-label{font:italic 400 1.05rem var(--serif)}
 #viewer .close{top:1.45rem;right:1.45rem}
 @media(max-width:960px){
- .events-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:44rem;gap:2.6rem 1.8rem;margin-inline:auto}
+ .events-grid,html:not([data-side="bride"]) .events-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:44rem;gap:2.6rem 1.8rem;margin-inline:auto}
  .events-grid article{--i:0!important}
  .events-grid article:nth-child(even){--i:1!important}
  .calendar{padding-inline:1.3rem}
@@ -514,7 +535,7 @@ dialog .line-link{display:flex;width:fit-content;margin:auto}
  .countdown{padding-inline:.8rem}
 }
 @media(max-width:570px){
- .events-grid{grid-template-columns:1fr;margin-top:2.8rem;gap:3rem}
+ .events-grid,html:not([data-side="bride"]) .events-grid{grid-template-columns:1fr;margin-top:2.8rem;gap:3rem}
  .events-grid article{--i:0!important}
  .events .fan{width:13.5rem}
  .events article h3{font-size:1.75rem;margin-top:.35em}
@@ -542,6 +563,8 @@ dialog .line-link{display:flex;width:fit-content;margin:auto}
 }
 :lang(hi) .names{font:400 calc(var(--name-size)*.74)/1.45 TiroDev,serif;gap:.24em}
 :lang(hi) .amp{font:400 .42em TiroDev,serif}
+:lang(hi) .rsvp-heading,:lang(hi) .rsvp-names{letter-spacing:0;text-indent:0;text-transform:none}
+:lang(hi) .rsvp-names{font:400 clamp(1.08rem,1.9vw,1.32rem)/1.6 TiroDev,serif}
 :lang(hi) .when,:lang(hi) .overline,:lang(hi) .title,:lang(hi) .events h3,:lang(hi) dialog h2,:lang(hi) .line-link,:lang(hi) .action,:lang(hi) .small,:lang(hi) .options label,:lang(hi) footer button,:lang(hi) .menu-tools button,:lang(hi) .sharing button,:lang(hi) .sharing a,:lang(hi) .photo-controls button,:lang(hi) .clock span{letter-spacing:0;text-transform:none}
 :lang(hi) .overline{font-size:1.02rem;line-height:1.5}
 :lang(hi) .when{font-size:clamp(.95rem,2.4dvh,1.45rem)}

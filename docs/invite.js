@@ -5,12 +5,13 @@ const html = document.documentElement;
 const cover = $('#cover'), main = $('#invitation'), motion = matchMedia('(prefers-reduced-motion: reduce)');
 const options = new URLSearchParams(location.search);
 const brideFirst = html.dataset.side === 'bride' || options.get('side') === 'bride';
+if (brideFirst) html.dataset.side = 'bride';
 let hindi = options.get('lang') === 'hi';
 const t = (en,hi) => hindi ? hi : en;
 const names = () => brideFirst ? t(['Priya','Akash'],['प्रिया','आकाश']) : t(['Akash','Priya'],['आकाश','प्रिया']);
 const recipientNumbers = brideFirst ? ['9255480786','7015960709','9991748940'] : ['9416443341','9416065946'];
 const formatted = n => '+91 '+n.slice(0,5)+' '+n.slice(5);
-const family = () => brideFirst ? t('Rohilla','रोहिल्ला') : t('Verma','वर्मा');
+const family = () => brideFirst ? t('Rohilla','रोहिल्ला') : t('Lakhmara','लखमारा');
 const inviteURL = bride => {
   const base = new URL(html.dataset.side === 'bride' ? '../' : './',location.href);
   const url = new URL(bride ? 'bride/' : './',base);
@@ -33,8 +34,8 @@ function languages(){
   $$('.second').forEach(el=>el.textContent=second);
   $$('.amp').forEach(el=>el.textContent=t('&','एवं'));
   document.title=first+t(' & ',' एवं ')+second+t(' · 18 January 2027',' · 18 जनवरी 2027');
-  $('#family-name').textContent=family()+t(' family',' परिवार');
-  $('#sign').textContent=brideFirst?t('The Rohilla & Verma families','रोहिल्ला एवं वर्मा परिवार'):t('The Verma & Rohilla families','वर्मा एवं रोहिल्ला परिवार');
+  $('#family-name').textContent=brideFirst?t('Rohilla family','रोहिल्ला परिवार'):t('Lakhmara family','लखमारा परिवार');
+  $('#sign').textContent=brideFirst?t('The Rohilla & Lakhmara families','रोहिल्ला एवं लखमारा परिवार'):t('The Lakhmara & Rohilla families','लखमारा एवं रोहिल्ला परिवार');
   $('#sendTo').textContent=t('Send to the '+family()+' family',family()+' परिवार को भेजें');
   $('#switchSide').href=inviteURL(!brideFirst);
   $('#switchSide').textContent=brideFirst?t('Groom’s invitation','वर पक्ष का निमंत्रण'):t('Bride’s invitation','वधू पक्ष का निमंत्रण');
@@ -270,8 +271,11 @@ function drawCalendar(){
   $('#month').innerHTML=grid;
   const summary=names().join(t(' & ',' एवं '))+t(' · Wedding',' · शुभ विवाह');
   const address='C.L. Farms, Rewari Road, Narnaul, Dist. Mahendragarh, Haryana, India';
-  const details=t('Dinner at 7:15 PM IST. Reception of Barat at 8:15 PM IST. Phere – Shubh Lagan Anusar. Vidai – Taron Ki Chhaon Mein.',
-  'प्रीति भोज शाम 7:15 बजे। बारात स्वागत रात्रि 8:15 बजे। फेरे शुभ लग्नानुसार। विदाई तारों की छाँव में।');
+  const details=brideFirst
+    ? t('Dinner at 7:15 PM IST. Reception of Barat at 8:15 PM IST. Phere – Shubh Lagan Anusar. Vidai – Taron Ki Chhaon Mein.',
+        'प्रीति भोज शाम 7:15 बजे। बारात स्वागत रात्रि 8:15 बजे। फेरे शुभ लग्नानुसार। विदाई तारों की छाँव में।')
+    : t('Dinner at 7:15 PM IST. Reception of Barat at 8:15 PM IST. Phere – Shubh Lagan Anusar.',
+        'प्रीति भोज शाम 7:15 बजे। बारात स्वागत रात्रि 8:15 बजे। फेरे शुभ लग्नानुसार।');
   const query=new URLSearchParams({action:'TEMPLATE',text:summary,dates:'20270118/20270119',location:address,details,ctz:'Asia/Kolkata'});
   $('#googleCal').href='https://calendar.google.com/calendar/render?'+query;
   const cal=['BEGIN:VCALENDAR','VERSION:2.0','CALSCALE:GREGORIAN','PRODID:-//Akash Priya//Wedding Invitation//EN',
@@ -341,7 +345,7 @@ function prepareReveal(){
     ['.moments .ornament,.moments .title',0,.1,''],
     ['.venue .arch',0,.05,'fx-zoom'],
     ['.venue-info > *',0,.09,''],
-    ['.reply .overline,.reply .title',0,.1,''],
+    ['.reply .rsvp-heading,.reply .rsvp-names,.reply .title',0,.1,''],
     ['.paper',.08,0,'fx-zoom'],
     ['footer > *',0,.1,'']
   ];
@@ -430,9 +434,9 @@ const attending=()=>form.elements.going.value==='yes';
 function syncAttendance(){
   $('#attendance').hidden=!attending();
   guestCount.disabled=!attending();
-  checklist.forEach(c=>c.disabled=!attending());
+  checklist.forEach(c=>c.disabled=!attending()||(!brideFirst&&c.closest('.bride-only')));
   $('#joins').disabled=!attending();
-  checklist[0].setCustomValidity(attending()&&!checklist.some(c=>c.checked)?t('Select at least one celebration.','कम से कम एक कार्यक्रम चुनें।'):'');
+  checklist[0].setCustomValidity(attending()&&!checklist.some(c=>c.checked&&!c.disabled)?t('Select at least one celebration.','कम से कम एक कार्यक्रम चुनें।'):'');
   $('[data-step="-1"]').disabled=guestCount.valueAsNumber<=1;
   $('[data-step="1"]').disabled=guestCount.valueAsNumber>=99;
   $('#guest').setCustomValidity($('#guest').value&&!$('#guest').value.trim()?t('Please enter your name.','कृपया अपना नाम लिखें।'):'');
@@ -462,7 +466,7 @@ form.onsubmit=e=>{
   const no=t('I’m sorry to miss your wedding on 18 January 2027. Sending you both my warmest wishes.','क्षमा करें, 18 जनवरी 2027 को आना संभव नहीं होगा। आप दोनों को हार्दिक शुभकामनाएँ।');
   let msg=[greeting,'',attending()?yes:no];
   if(attending()){
-    const celebrations=checklist.filter(c=>c.checked).map(c=>c.nextElementSibling.textContent);
+    const celebrations=checklist.filter(c=>c.checked&&!c.disabled).map(c=>c.nextElementSibling.textContent);
     msg.push(t('Guests including me · ','कुल मेहमान · ')+guests,celebrations.join(', '));
   }
   if(wish)msg.push('',wish);

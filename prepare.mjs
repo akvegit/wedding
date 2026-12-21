@@ -27,8 +27,8 @@ if (base) {
 const bride = groom
   .replace('<html lang="en"', '<html data-side="bride" lang="en"')
   .replaceAll('Akash &amp; Priya', 'Priya &amp; Akash')
-  .replaceAll('Verma and Rohilla', 'Rohilla and Verma')
-  .replaceAll('Verma &amp; Rohilla', 'Rohilla &amp; Verma')
+  .replaceAll('Lakhmara and Rohilla', 'Rohilla and Lakhmara')
+  .replaceAll('Lakhmara &amp; Rohilla', 'Rohilla &amp; Lakhmara')
   .replaceAll('class="first">Akash', 'class="first">Priya')
   .replaceAll('class="second">Priya', 'class="second">Akash')
   .replace('href="bride/"', 'href="../"')
