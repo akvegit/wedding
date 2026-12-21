@@ -49,7 +49,7 @@ function languages(){
   $$('.second').forEach(el=>el.textContent=second);
   $$('.amp').forEach(el=>el.textContent=t('&','एवं'));
   document.title=first+t(' & ',' एवं ')+second+t(' · 18 January 2027',' · 18 जनवरी 2027');
-  $('#sign').textContent=brideFirst?t('The Rohilla & Lakhmara families','रोहिल्ला एवं लखमारा परिवार'):t('The Lakhmara & Rohilla families','लखमारा एवं रोहिल्ला परिवार');
+  if(brideFirst) $('#sign').textContent=t('The Rohilla & Lakhmara families','रोहिल्ला एवं लखमारा परिवार');
   $('#switchSide').href=inviteURL(!brideFirst);
   $('#switchSide').textContent=brideFirst?t('Groom’s invitation','वर पक्ष का निमंत्रण'):t('Bride’s invitation','वधू पक्ष का निमंत्रण');
   $('#pull').ariaLabel=t('Tap or pull to open your invitation','निमंत्रण खोलने के लिए दबाएँ या खींचें');
