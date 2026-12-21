@@ -580,17 +580,82 @@ dialog .line-link{display:flex;width:fit-content;margin:auto}
 @media(max-height:580px){:lang(hi) .greeting .overline{display:none}:lang(hi) .greeting .invitation-line{font-size:3dvh}}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}
- #petals,#progress,.living-scene,.golden-glow,.fx-canvas{display:none!important}
+ #petals,.living-scene,.golden-glow,.fx-canvas{display:none!important}
  .fx,.calendar,.calendar h3,.calendar p,.seal,#month b,#month span{opacity:1!important;transform:none!important}
+ #mauli .mauli-fill{transform:scaleY(1)!important}
+ #mauli .mauli-lotus{opacity:1!important;transform:translate(-50%,-50%) scale(1)!important;color:#c2243e!important}
 }
-/* Graceful scroll & ambient animations */
-#progress{
-  position:fixed;top:0;left:0;right:0;height:2.5px;z-index:12;pointer-events:none;
-  transform-origin:0 50%;transform:scaleX(var(--p,0));
-  background:linear-gradient(90deg,#a97e42,#e8ca8a,#8a2346,#c99a56);
-  box-shadow:0 0 8px #d5b57c88;opacity:0;transition:opacity .45s var(--ease);
+/* Sacred red-and-gold mauli scroll thread with lighting lotuses */
+#mauli{
+  position:fixed;
+  left:clamp(6px,1.5vw,20px);
+  top:12svh;
+  bottom:max(5.2rem,calc(env(safe-area-inset-bottom) + 4.4rem));
+  width:20px;
+  z-index:8;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .45s var(--ease);
 }
-#progress.on{opacity:1}
+#mauli.on{opacity:1}
+.mauli-track,.mauli-fill{
+  position:absolute;
+  left:50%;top:0;bottom:0;
+  width:3px;
+  margin-left:-1.5px;
+  border-radius:99px;
+}
+.mauli-track{
+  background:linear-gradient(to bottom,#a97e4238,#a97e4266,#a97e4238);
+}
+.mauli-fill{
+  transform-origin:50% 0;
+  transform:scaleY(var(--p,0));
+  background:repeating-linear-gradient(
+    150deg,
+    #a81832 0 4px,
+    #d43248 4px 6.5px,
+    #f3c969 6.5px 9.5px,
+    #8f122a 9.5px 12px
+  );
+  box-shadow:0 0 6px #d4324844;
+  will-change:transform;
+}
+.mauli-lotus{
+  position:absolute;
+  left:50%;
+  top:var(--pos,0%);
+  width:18px;height:14px;
+  display:grid;place-items:center;
+  transform:translate(-50%,-50%) scale(.8);
+  color:#b69567;
+  opacity:.42;
+  transition:transform .42s var(--ease),opacity .42s var(--ease),color .42s var(--ease),filter .42s var(--ease);
+}
+.mauli-lotus svg{
+  width:16px;height:11px;
+  display:block;
+  background:#fff8eecc;
+  border-radius:50%;
+  padding:1px;
+}
+.mauli-lotus.lit{
+  opacity:1;
+  color:#c2243e;
+  transform:translate(-50%,-50%) scale(1.06);
+  filter:drop-shadow(0 0 4px #f3c969aa);
+}
+.mauli-lotus.current{
+  transform:translate(-50%,-50%) scale(1.22);
+  color:#9c1630;
+  filter:drop-shadow(0 0 6px #e6b85ccc);
+}
+@media(max-width:420px){
+  #mauli{left:4px;width:16px;top:11svh}
+  .mauli-track,.mauli-fill{width:2.5px;margin-left:-1.25px}
+  .mauli-lotus{width:15px;height:12px}
+  .mauli-lotus svg{width:14px;height:9.5px}
+}
 .tools{opacity:1;transform:translateY(0);transition:opacity .55s var(--ease),transform .55s var(--ease)}
 .sealed .tools,.revealing .tools{opacity:0;transform:translateY(14px)}
 .fx{

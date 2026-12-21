@@ -402,7 +402,7 @@ function replay(){
   html.classList.add('sealed');$('.tools').hidden=true;finished=false;
   if(observer)observer.disconnect();
   $$('[data-animate],.fx').forEach(el=>el.classList.remove('in-view'));
-  if(progressBar)progressBar.classList.remove('on');
+  if(mauli)mauli.classList.remove('on');
   const sceneryImg=$('.scenery img'),greet=$('.greeting');
   if(sceneryImg)sceneryImg.style.transform='';
   if(greet){greet.style.transform='';greet.style.opacity=''}
@@ -488,10 +488,11 @@ function makeFan(el,n){
 }
 $$('.fan').forEach(makeFan);
 let observer;
-const progressBar=document.createElement('div');
-progressBar.id='progress';
-progressBar.setAttribute('aria-hidden','true');
-document.body.appendChild(progressBar);
+const mauli=document.createElement('div');
+mauli.id='mauli';
+mauli.setAttribute('aria-hidden','true');
+mauli.innerHTML='<div class="mauli-track"></div><div class="mauli-fill"></div>';
+document.body.appendChild(mauli);
 
 function prepareReveal(){
   const groups=[
@@ -530,18 +531,27 @@ function startWatch(){
   targets.forEach(el=>observer.observe(el));
 }
 
-// Smooth scroll progress bar, hero parallax & active nav highlight
+// Sacred mauli thread progress, hero parallax & active nav highlight
 let scrollTicking=false;
 const navLinks=$$('#menu nav a');
 const sections=navLinks.map(a=>$(a.getAttribute('href'))).filter(Boolean);
+const mauliLotuses=sections.map((sec,i)=>{
+  const node=document.createElement('span');
+  node.className='mauli-lotus';
+  const pos=sections.length>1?(i/(sections.length-1))*100:0;
+  node.style.setProperty('--pos',pos.toFixed(2)+'%');
+  node.innerHTML='<svg><use href="#lotus"/></svg>';
+  mauli.appendChild(node);
+  return node;
+});
 function updateScrollFX(){
   scrollTicking=false;
-  if(!cover.hidden){progressBar.classList.remove('on');return}
+  if(!cover.hidden){mauli.classList.remove('on');return}
+  mauli.classList.add('on');
   const y=window.scrollY;
   const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
   const ratio=Math.min(1,Math.max(0,y/max));
-  progressBar.style.setProperty('--p',ratio.toFixed(4));
-  progressBar.classList.toggle('on',y>20);
+  mauli.style.setProperty('--p',ratio.toFixed(4));
   if(!motion.matches){
     const vh=window.innerHeight;
     if(y<vh*1.15){
@@ -553,11 +563,17 @@ function updateScrollFX(){
       }
     }
   }
-  let currentId=sections[0]?.id;
-  for(const sec of sections){
-    if(sec.getBoundingClientRect().top<=window.innerHeight*.38)currentId=sec.id;
-  }
+  let currentIdx=0;
+  sections.forEach((sec,i)=>{
+    if(sec.getBoundingClientRect().top<=window.innerHeight*.38)currentIdx=i;
+  });
+  const currentId=sections[currentIdx]?.id;
   navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+currentId));
+  mauliLotuses.forEach((lotus,i)=>{
+    const pos=sections.length>1?i/(sections.length-1):0;
+    lotus.classList.toggle('lit',ratio>=pos-.02||i<=currentIdx);
+    lotus.classList.toggle('current',i===currentIdx);
+  });
 }
 window.addEventListener('scroll',()=>{
   if(!scrollTicking){scrollTicking=true;requestAnimationFrame(updateScrollFX)}
