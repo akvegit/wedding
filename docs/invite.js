@@ -180,6 +180,7 @@ function showContent(){
   window.scrollTo({top:0,behavior:'instant'});
   $('#welcome').focus({preventScroll:true});
   startWatch();
+  updateScrollFX();
   opening=false;
 }
 function openInvitation(skip){
@@ -242,7 +243,11 @@ function replay(){
   cover.style.background='';cover.hidden=false;main.inert=true;
   html.classList.add('sealed');$('.tools').hidden=true;finished=false;
   if(observer)observer.disconnect();
-  $$('[data-animate]').forEach(el=>el.classList.remove('in-view'));
+  $$('[data-animate],.fx').forEach(el=>el.classList.remove('in-view'));
+  if(progressBar)progressBar.classList.remove('on');
+  const sceneryImg=$('.scenery img'),greet=$('.greeting');
+  if(sceneryImg)sceneryImg.style.transform='';
+  if(greet){greet.style.transform='';greet.style.opacity=''}
   arrangePearls();setTension(0);
   pull.focus({preventScroll:true});
 }
@@ -289,7 +294,15 @@ function updateTimer(){
   }
   [Math.floor(remaining/86400),Math.floor(remaining/3600)%24,Math.floor(remaining/60)%60,remaining%60].forEach((value,i)=>{
     const node=$('#'+['days','hours','minutes','seconds'][i]);
-    const newValue=String(value).padStart(2,'0');if(node.textContent!==newValue)node.textContent=newValue;
+    const newValue=String(value).padStart(2,'0');
+    if(node.textContent!==newValue){
+      node.textContent=newValue;
+      if(!motion.matches&&cover.hidden){
+        node.classList.remove('tick');
+        void node.offsetWidth;
+        node.classList.add('tick');
+      }
+    }
   });
 }
 setInterval(updateTimer,1000);
@@ -313,25 +326,90 @@ function makeFan(el,n){
 }
 $$('.fan').forEach(makeFan);
 let observer;
+const progressBar=document.createElement('div');
+progressBar.id='progress';
+progressBar.setAttribute('aria-hidden','true');
+document.body.appendChild(progressBar);
+
+function prepareReveal(){
+  const groups=[
+    ['.families > *',0,.09,''],
+    ['.calendar-wrap > .title,.calendar-wrap > .line-link',0,.14,''],
+    ['.countdown',0,.1,'fx-zoom'],
+    ['.events .overline,.events .title,.events .line-link',0,.1,''],
+    ['.moments .ornament,.moments .title',0,.1,''],
+    ['.venue .arch',0,.05,'fx-zoom'],
+    ['.venue-info > *',0,.09,''],
+    ['.reply .overline,.reply .title',0,.1,''],
+    ['.paper',.08,0,'fx-zoom'],
+    ['footer > *',0,.1,'']
+  ];
+  for(const [selector,base,step,variant] of groups){
+    $$(selector).forEach((el,i)=>{
+      el.classList.add('fx');
+      if(variant)el.classList.add(variant);
+      const delay=base+i*step;
+      if(delay)el.style.setProperty('--fx-delay',delay.toFixed(2)+'s');
+    });
+  }
+}
+prepareReveal();
+
 function startWatch(){
+  const targets=$$('[data-animate],.fx');
   if(!('IntersectionObserver' in window)||motion.matches){
-    $$('[data-animate]').forEach(el=>el.classList.add('in-view'));return;
+    targets.forEach(el=>el.classList.add('in-view'));return;
   }
   observer=new IntersectionObserver(entries=>{
     for(const en of entries) if(en.isIntersecting){
       en.target.classList.add('in-view');
       observer.unobserve(en.target);
     }
-  },{threshold:.23,rootMargin:'0px 0px -4% 0px'});
-  $$('[data-animate]').forEach(el=>observer.observe(el));
+  },{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+  targets.forEach(el=>observer.observe(el));
 }
+
+// Smooth scroll progress bar, hero parallax & active nav highlight
+let scrollTicking=false;
+const navLinks=$$('#menu nav a');
+const sections=navLinks.map(a=>$(a.getAttribute('href'))).filter(Boolean);
+function updateScrollFX(){
+  scrollTicking=false;
+  if(!cover.hidden){progressBar.classList.remove('on');return}
+  const y=window.scrollY;
+  const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+  const ratio=Math.min(1,Math.max(0,y/max));
+  progressBar.style.setProperty('--p',ratio.toFixed(4));
+  progressBar.classList.toggle('on',y>20);
+  if(!motion.matches){
+    const vh=window.innerHeight;
+    if(y<vh*1.15){
+      const img=$('.scenery img'),greet=$('.greeting');
+      if(img)img.style.transform='translate3d(0,'+(y*.14).toFixed(1)+'px,0) scale('+(1+y*.00008).toFixed(4)+')';
+      if(greet){
+        greet.style.transform='translate3d(0,'+(y*.22).toFixed(1)+'px,0)';
+        greet.style.opacity=String(Math.max(0,1-y/(vh*.72)).toFixed(3));
+      }
+    }
+  }
+  let currentId=sections[0]?.id;
+  for(const sec of sections){
+    if(sec.getBoundingClientRect().top<=window.innerHeight*.38)currentId=sec.id;
+  }
+  navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+currentId));
+}
+window.addEventListener('scroll',()=>{
+  if(!scrollTicking){scrollTicking=true;requestAnimationFrame(updateScrollFX)}
+},{passive:true});
 // Ceremony photographs
 let photoIndex=0;
 const photoNames=()=>t(['Bridal juttis','Mehndi','The sacred fire'],['दुल्हन की जूतियाँ','मेहंदी','पवित्र अग्नि']);
 const viewer=$('#viewer');
 function showPhoto(i){
   photoIndex=(i+3)%3;
-  $('.snapshot',viewer).className='snapshot shot-'+photoIndex;
+  const snap=$('.snapshot',viewer);
+  snap.className='snapshot shot-'+photoIndex;
+  if(!motion.matches){void snap.offsetWidth;snap.classList.add('swap')}
   $('#photo-label').textContent=photoNames()[photoIndex];
   if(!viewer.open)viewer.showModal();
 }
