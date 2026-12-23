@@ -516,7 +516,7 @@ setInterval(updateTimer,1000);
 $('#calendarOpen').onclick=()=>$('#calendarDialog').showModal();
 // Pleated silk fans, each rib pivots separately.
 function makeFan(el,n){
-  const tones=[['#124d4f','#58aaa0','#d2edce'],['#8e3459','#dc819d','#ffe1bc'],['#a34c23','#e59c43','#fff0a2'],['#57396e','#a77dac','#f3ddef']][n];
+  const tones=[['#124d4f','#58aaa0','#d2edce'],['#8e3459','#dc819d','#ffe1bc'],['#a34c23','#e59c43','#fff0a2'],['#57396e','#a77dac','#f3ddef']][n%4];
   const id='fold'+n;
   let art='<svg viewBox="0 0 300 190" aria-hidden="true"><defs><linearGradient id="'+id+'"><stop stop-color="'+tones[0]+'"/><stop offset=".46" stop-color="'+tones[2]+'"/><stop offset=".53" stop-color="'+tones[1]+'"/><stop offset="1" stop-color="'+tones[0]+'"/></linearGradient></defs>';
   const rib='<path d="M150 150L140.5 12Q143 8 150 6Q157 8 159.5 12Z" fill="url(#'+id+')" stroke="#a56b30" stroke-width=".5"/>'+

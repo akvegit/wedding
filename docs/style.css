@@ -145,7 +145,20 @@ html.sealed{scroll-behavior:auto}
 .greeting .overline{font-size:clamp(.68rem,1.42dvh,.98rem)}
 .greeting .names{margin-block:-.08em -.18em;padding-bottom:.42em}
 .invitation-line{font:italic 500 clamp(1.12rem,2.9dvh,1.98rem)/1.25 var(--serif);color:#5d1f33;margin-top:.22em;text-shadow:0 1px 0 #fff8ee}
-.greeting .when{margin-top:1.15dvh;font-size:clamp(.78rem,1.82dvh,1.16rem);font-weight:700;flex-wrap:wrap;padding-inline:1rem;row-gap:.35em}
+.greeting .when{
+  margin-top:1.15dvh;
+  font-size:clamp(.9rem,2.3dvh,1.46rem);
+  font-weight:700;
+  flex-wrap:wrap;
+  padding-inline:1rem;
+  row-gap:.35em;
+  color:#4f1626;
+  animation:heroWhenGlow 1.6s ease-in-out infinite;
+}
+@keyframes heroWhenGlow{
+  0%,100%{text-shadow:0 1px 0 #fff9ed,0 0 6px #f5ca7944}
+  50%{text-shadow:0 1px 0 #fff9ed,0 0 14px #ffe08a,0 0 28px #f0a85ee6,0 0 42px #e07b7d77}
+}
 .explore{position:absolute;bottom:var(--bottom);left:50%;transform:translateX(-50%);white-space:nowrap;min-height:2.85rem;padding-inline:1.6rem}
 .explore:hover{transform:translate(-50%,-2px)}
 @media(max-aspect-ratio:999/1000){
@@ -179,7 +192,7 @@ html.sealed{scroll-behavior:auto}
 .date-layout,.venue-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(3.2rem,5.5vw,6.2rem);max-width:70rem}
 .families{max-width:31.5rem;justify-self:center}
 .families .ganesh{height:4rem;color:var(--gold);opacity:.95}
-.bless{font:400 1.24rem/1.75 TiroDev,serif;color:var(--berry);margin-top:1.15rem}
+.bless{font:600 1.28rem/1.75 TiroDev,serif;color:#cf2222;margin-top:1.15rem;text-shadow:0 0 14px #e84b3c33}
 .intro{font:italic 400 clamp(1.06rem,1.58vw,1.24rem)/1.68 var(--serif);color:var(--muted);margin:1.35rem auto 2.3rem;max-width:29rem;text-wrap:balance}
 .intro strong{display:inline-block;font:700 clamp(1.1rem,1.65vw,1.32rem)/1.45 var(--serif);font-style:normal;color:var(--wine);margin-bottom:.38rem;text-shadow:0 0 14px #f5ca7940}
 .pair h3{font:400 clamp(3.3rem,4.9vw,4.35rem)/1.12 var(--hand);color:var(--rose);padding-bottom:.1em}
@@ -325,9 +338,14 @@ html.sealed{scroll-behavior:auto}
   box-shadow:inset 0 7px #fdf7f0,inset 0 8px #dec197aa,inset 0 -7px #fdf7f0,inset 0 -8px #dec197aa
 }
 .events h2,.moments h2{margin-top:.75rem}
-.events-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8rem;margin:3.8rem 0 2.5rem}
+.events-day{margin-top:2.8rem}
+.events-day-label{margin-top:2.2rem;color:#9b6e32}
+.events-day .events-day-label{margin-top:0}
+.events-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8rem;margin:2rem 0 2.5rem}
+.events-grid.events-grid-two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:38rem;margin:1.8rem auto 2.6rem;padding-bottom:2.2rem;border-bottom:1px solid #dec19788}
 html:not([data-side="bride"]) .bride-only{display:none!important}
-html:not([data-side="bride"]) .events-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:58rem;margin-inline:auto}
+html[data-side="bride"] .groom-only{display:none!important}
+html:not([data-side="bride"]) .events-grid:not(.events-grid-two){grid-template-columns:repeat(3,minmax(0,1fr));max-width:58rem;margin-inline:auto}
 .events article{color:#1d5a57;transition:transform .4s var(--ease)}
 .events article:hover{transform:translateY(-4px)}
 .events article:nth-child(2){color:#8e2a4b;--i:1}
@@ -655,7 +673,7 @@ dialog .line-link{display:flex;width:fit-content;margin:auto}
  .countdown{padding-inline:.8rem}
 }
 @media(max-width:570px){
- .events-grid,html:not([data-side="bride"]) .events-grid{grid-template-columns:1fr;margin-top:2.8rem;gap:3rem}
+ .events-grid,.events-grid.events-grid-two,html:not([data-side="bride"]) .events-grid:not(.events-grid-two){grid-template-columns:1fr;margin-top:2.8rem;gap:3rem}
  .events-grid article{--i:0!important}
  .events .fan{width:13.5rem}
  .events article h3{font-size:1.75rem;margin-top:.35em}
