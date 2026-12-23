@@ -340,15 +340,16 @@ html.sealed{scroll-behavior:auto}
 }
 .events h2,.moments h2{margin-top:.75rem}
 .events-day{margin-top:2.8rem}
-.events-day-label{
-  margin-top:2.2rem;
-  font-size:clamp(1.02rem,2.2vw,1.34rem);
+p.overline.events-day-label{
+  margin-top:2.4rem;
+  font-size:clamp(1.18rem,2.6vw,1.56rem);
   font-weight:700;
-  letter-spacing:.16em;
+  line-height:1.4;
+  letter-spacing:.12em;
   color:var(--wine);
   text-shadow:0 0 12px #f5ca7966;
 }
-:lang(hi) .events-day-label{font-size:clamp(1.18rem,2.4vw,1.48rem);letter-spacing:0}
+:lang(hi) p.overline.events-day-label{font-size:clamp(1.26rem,2.8vw,1.62rem);letter-spacing:0}
 .events-day .events-day-label{margin-top:0}
 .events-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8rem;margin:2rem 0 2.5rem}
 .events-grid.events-grid-two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:38rem;margin:1.8rem auto 2.6rem;padding-bottom:2.2rem;border-bottom:1px solid #dec19788}
