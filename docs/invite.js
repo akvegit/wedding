@@ -378,7 +378,7 @@ function glideToNextStop(){
       autoScrollRAF=requestAnimationFrame(frame);
     }else{
       if(target>=cachedMaxScroll-2){stopAutoScroll(false);return}
-      autoScrollTimer=setTimeout(glideToNextStop,3200);
+      autoScrollTimer=setTimeout(glideToNextStop,5500);
     }
   }
   autoScrollRAF=requestAnimationFrame(frame);
@@ -416,7 +416,7 @@ function showContent(){
   updateScrollFX();
   opening=false;
   autoScrollStoppedByUser=false;
-  scheduleAutoScroll(5000);
+  scheduleAutoScroll(5500);
 }
 function openInvitation(skip){
   if(opening){
