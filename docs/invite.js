@@ -404,12 +404,18 @@ function openInvitation(skip){
   const greetingEl=$('.greeting');
   run(greetingEl,[{opacity:0,transform:'translateY(.85rem)'},{opacity:1,transform:'none'}],760,2620).effect.updateTiming({fill:'both'});
   const nameEl=$('.greeting .names');
+  let nameAnim=null;
   if(nameEl){
     nameEl.classList.add('writing');
-    run(nameEl,[
-      {clipPath:'inset(0 100% 0 0)',opacity:.25,filter:'drop-shadow(0 0 10px #f5ca7988)'},
-      {clipPath:'inset(0 0% 0 0)',opacity:1,filter:'drop-shadow(0 0 0px transparent)'}
-    ],1650,2760,'cubic-bezier(.32,.04,.24,1)').effect.updateTiming({fill:'both'});
+    nameAnim=run(nameEl,[
+      {clipPath:'inset(-45% 100% -65% -15%)',opacity:.25},
+      {clipPath:'inset(-45% -15% -65% -15%)',opacity:1}
+    ],1550,2760,'cubic-bezier(.32,.04,.24,1)');
+    nameAnim.effect.updateTiming({fill:'both'});
+    nameAnim.finished.then(()=>{
+      nameAnim.cancel();
+      nameEl.classList.remove('writing');
+    },()=>{});
   }
   const subParts=$$('.greeting .invocation,.greeting .overline,.greeting .invitation-line,.greeting .when');
   subParts.forEach((el,i)=>{
