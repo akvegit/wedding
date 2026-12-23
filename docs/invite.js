@@ -316,7 +316,12 @@ function burstGoldDust(cx,cy){
   }
   dustRAF=requestAnimationFrame(draw);
 }
-let autoOpenTimer=null,autoScrollTimer=null,autoScrollRAF=0,autoScrolling=false,autoScrollLast=0,autoScrollStoppedByUser=false;
+let autoOpenTimer=null,autoScrollTimer=null,autoScrollRAF=0,autoScrolling=false,autoScrollLast=0,autoScrollAccum=0,autoScrollStoppedByUser=false;
+let cachedMaxScroll=1;
+function measureMaxScroll(){
+  cachedMaxScroll=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+}
+window.addEventListener('resize',measureMaxScroll,{passive:true});
 function scheduleAutoOpen(delay=5000){
   clearTimeout(autoOpenTimer);
   autoOpenTimer=setTimeout(()=>{
@@ -329,17 +334,22 @@ function stopAutoScroll(byUser=false){
   clearTimeout(autoScrollTimer);
   cancelAnimationFrame(autoScrollRAF);
   autoScrolling=false;
+  autoScrollAccum=0;
   if(byUser)autoScrollStoppedByUser=true;
 }
 function stepAutoScroll(now){
   if(!autoScrolling||!cover.hidden||motion.matches||document.querySelector('dialog[open]')){
     stopAutoScroll(false);return;
   }
-  const dt=Math.min(64,Math.max(0,now-(autoScrollLast||now)));
+  const dt=Math.min(50,Math.max(0,now-(autoScrollLast||now)));
   autoScrollLast=now;
-  const max=document.documentElement.scrollHeight-window.innerHeight;
-  if(window.scrollY>=max-2){stopAutoScroll(false);return}
-  window.scrollBy(0,dt*0.044);
+  if(window.scrollY>=cachedMaxScroll-2){stopAutoScroll(false);return}
+  autoScrollAccum+=dt*0.088;
+  const px=Math.floor(autoScrollAccum);
+  if(px>=1){
+    autoScrollAccum-=px;
+    window.scrollBy({top:px,behavior:'instant'});
+  }
   autoScrollRAF=requestAnimationFrame(stepAutoScroll);
 }
 function scheduleAutoScroll(delay=5000){
@@ -347,9 +357,10 @@ function scheduleAutoScroll(delay=5000){
   clearTimeout(autoScrollTimer);
   autoScrollTimer=setTimeout(()=>{
     if(!cover.hidden||motion.matches||autoScrollStoppedByUser||document.querySelector('dialog[open]'))return;
-    const max=document.documentElement.scrollHeight-window.innerHeight;
-    if(window.scrollY>=max-2)return;
+    measureMaxScroll();
+    if(window.scrollY>=cachedMaxScroll-2)return;
     autoScrolling=true;
+    autoScrollAccum=0;
     autoScrollLast=performance.now();
     autoScrollRAF=requestAnimationFrame(stepAutoScroll);
   },delay);
@@ -372,6 +383,7 @@ function showContent(){
   window.scrollTo({top:0,behavior:'instant'});
   $('#welcome').focus({preventScroll:true});
   startWatch();
+  measureMaxScroll();
   updateScrollFX();
   opening=false;
   autoScrollStoppedByUser=false;
@@ -641,36 +653,38 @@ const mauliLotuses=sections.map((sec,i)=>{
   mauli.appendChild(node);
   return node;
 });
+const heroImg=$('.scenery img'),heroGreet=$('.greeting');
 function updateScrollFX(){
   scrollTicking=false;
   if(!cover.hidden){mauli.classList.remove('on');return}
   mauli.classList.add('on');
   const y=window.scrollY;
-  const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
-  const ratio=Math.min(1,Math.max(0,y/max));
+  const ratio=Math.min(1,Math.max(0,y/cachedMaxScroll));
   mauli.style.setProperty('--p',ratio.toFixed(4));
   if(!motion.matches){
     const vh=window.innerHeight;
     if(y<vh*1.15){
-      const img=$('.scenery img'),greet=$('.greeting');
-      if(img)img.style.transform='translate3d(0,'+(y*.14).toFixed(1)+'px,0) scale('+(1+y*.00008).toFixed(4)+')';
-      if(greet){
-        greet.style.transform='translate3d(0,'+(y*.22).toFixed(1)+'px,0)';
-        greet.style.opacity=String(Math.max(0,1-y/(vh*.72)).toFixed(3));
+      if(heroImg)heroImg.style.transform='translate3d(0,'+(y*.12).toFixed(1)+'px,0)';
+      if(heroGreet){
+        heroGreet.style.transform='translate3d(0,'+(y*.18).toFixed(1)+'px,0)';
+        heroGreet.style.opacity=String(Math.max(0,1-y/(vh*.72)).toFixed(3));
       }
     }
   }
   let currentIdx=0;
-  sections.forEach((sec,i)=>{
-    if(sec.getBoundingClientRect().top<=window.innerHeight*.38)currentIdx=i;
-  });
+  const mid=window.innerHeight*.38;
+  for(let i=0;i<sections.length;i++){
+    if(sections[i].getBoundingClientRect().top<=mid)currentIdx=i;
+  }
   const currentId=sections[currentIdx]?.id;
-  navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+currentId));
-  mauliLotuses.forEach((lotus,i)=>{
+  for(let i=0;i<navLinks.length;i++){
+    navLinks[i].classList.toggle('active',navLinks[i].getAttribute('href')==='#'+currentId);
+  }
+  for(let i=0;i<mauliLotuses.length;i++){
     const pos=sections.length>1?i/(sections.length-1):0;
-    lotus.classList.toggle('lit',ratio>=pos-.02||i<=currentIdx);
-    lotus.classList.toggle('current',i===currentIdx);
-  });
+    mauliLotuses[i].classList.toggle('lit',ratio>=pos-.02||i<=currentIdx);
+    mauliLotuses[i].classList.toggle('current',i===currentIdx);
+  }
 }
 window.addEventListener('scroll',()=>{
   if(!scrollTicking){scrollTicking=true;requestAnimationFrame(updateScrollFX)}

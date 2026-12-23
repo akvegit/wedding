@@ -497,10 +497,8 @@ html:not([data-side="bride"]) .events-grid:not(.events-grid-two){grid-template-c
   gap:.62rem;
   padding:1.05rem 1.15rem;
   border-radius:10px;
-  background:#fff8ee0d;
-  border:1px solid #e6c89342;
-  backdrop-filter:blur(4px);
-  -webkit-backdrop-filter:blur(4px);
+  background:#fff8ee14;
+  border:1px solid #e6c89348;
 }
 .rsvp-person-info{
   display:flex;
@@ -819,7 +817,7 @@ dialog .line-link{display:flex;width:fit-content;margin:auto}
 .fx-left{transform:translate3d(-24px,0,0)}
 .fx-right{transform:translate3d(24px,0,0)}
 .fx.in-view{opacity:1;transform:translate3d(0,0,0) scale(1)}
-.scenery img{will-change:transform;transition:transform .12s linear}
+.scenery img{will-change:transform}
 .greeting{will-change:transform,opacity}
 .cover-text>.ganesh{animation:glowFloat 4.8s ease-in-out infinite}
 @keyframes glowFloat{
@@ -852,27 +850,23 @@ dialog .line-link{display:flex;width:fit-content;margin:auto}
   background:radial-gradient(circle at 50% 50%,#fff7d6e6 0%,#f5cb7880 28%,#e3a45f33 56%,transparent 78%);
   mix-blend-mode:screen;transform:scale(.6);will-change:transform,opacity
 }
-/* Multi-depth flower petals */
-#petals s.far{filter:blur(1.2px);opacity:.72}
-#petals s.near{filter:blur(.5px)}
+/* Multi-depth flower petals (GPU-friendly, no heavy blur filters) */
+#petals s.far{opacity:.58}
+#petals s.near{opacity:.92}
 /* Living palace background layers */
 .scenery{overflow:hidden}
 .scenery img{
   transform-origin:50% 68%;
-  animation:palaceBreathe 24s ease-in-out infinite alternate;
-}
-@keyframes palaceBreathe{
-  0%{transform:scale(1)}
-  100%{transform:scale(1.045)}
+  will-change:transform;
 }
 .living-scene{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .greeting,.explore{z-index:2}
-/* Slowly moving warm sunset clouds */
+/* Slowly moving warm sunset clouds (gradient-softened, zero blur pass) */
 .clouds{position:absolute;inset:0 0 56%;overflow:hidden;opacity:.55}
 .clouds span{
   position:absolute;border-radius:50%;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 50%,#fff6ece0 0%,#ffe3d866 45%,transparent 74%);
-  filter:blur(18px);will-change:transform
+  background:radial-gradient(ellipse at 50% 50%,#fff6ecd0 0%,#ffe3d855 40%,transparent 72%);
+  will-change:transform
 }
 .clouds span:nth-child(1){width:48vw;height:13vh;top:6%;left:-18vw;animation:cloudDrift 58s linear infinite}
 .clouds span:nth-child(2){width:56vw;height:16vh;top:15%;left:15vw;opacity:.75;animation:cloudDrift 74s linear -24s infinite}
