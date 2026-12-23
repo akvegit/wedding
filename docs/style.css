@@ -673,9 +673,13 @@ dialog .line-link{display:flex;width:fit-content;margin:auto}
  .countdown{padding-inline:.8rem}
 }
 @media(max-width:570px){
- .events-grid,.events-grid.events-grid-two,html:not([data-side="bride"]) .events-grid:not(.events-grid-two){grid-template-columns:1fr;margin-top:2.8rem;gap:3rem}
+ html:not([data-side="bride"]) .events-grid,
+ .events-grid,
+ .events-grid.events-grid-two,
+ html:not([data-side="bride"]) .events-grid.events-grid-two,
+ html:not([data-side="bride"]) .events-grid:not(.events-grid-two){grid-template-columns:1fr;margin-top:2.4rem;gap:2.8rem;max-width:100%}
  .events-grid article{--i:0!important}
- .events .fan{width:13.5rem}
+ .events .fan{width:min(88%,13.5rem);max-width:100%}
  .events article h3{font-size:1.75rem;margin-top:.35em}
  .events article p{font-size:1.14rem}
  .gallery{max-width:21rem}
