@@ -316,9 +316,19 @@ function burstGoldDust(cx,cy){
   }
   dustRAF=requestAnimationFrame(draw);
 }
+let autoOpenTimer=null;
+function scheduleAutoOpen(delay=10000){
+  clearTimeout(autoOpenTimer);
+  autoOpenTimer=setTimeout(()=>{
+    if(cover.hidden||opening)return;
+    if(drag){scheduleAutoOpen(1000);return}
+    openInvitation(false);
+  },delay);
+}
 function showContent(){
   if(finished)return;
   clearTimeout(fallbackTimer);
+  clearTimeout(autoOpenTimer);
   finished=true;
   cover.hidden=true;
   main.inert=false;
@@ -339,6 +349,7 @@ function openInvitation(skip){
     return;
   }
   if(cover.hidden)return;
+  clearTimeout(autoOpenTimer);
   opening=true;finished=false;
   if(skip||motion.matches||!cover.animate){
     if(!skip && allowMusic){audio.volume=.42;playMusic()}
@@ -453,8 +464,10 @@ function replay(){
   if(greet){greet.style.transform='';greet.style.opacity=''}
   arrangePearls();setTension(0);
   pull.focus({preventScroll:true});
+  scheduleAutoOpen(10000);
 }
 $$('.repeat').forEach(btn=>btn.onclick=replay);
+scheduleAutoOpen(10000);
 window.addEventListener('keydown',e=>{
   if(!cover.hidden&&e.key==='Escape'){e.preventDefault();openInvitation(true)}
 });
