@@ -316,8 +316,8 @@ function burstGoldDust(cx,cy){
   }
   dustRAF=requestAnimationFrame(draw);
 }
-let autoOpenTimer=null;
-function scheduleAutoOpen(delay=10000){
+let autoOpenTimer=null,autoScrollTimer=null,autoScrollRAF=0,autoScrolling=false,autoScrollLast=0,autoScrollStoppedByUser=false;
+function scheduleAutoOpen(delay=5000){
   clearTimeout(autoOpenTimer);
   autoOpenTimer=setTimeout(()=>{
     if(cover.hidden||opening)return;
@@ -325,6 +325,41 @@ function scheduleAutoOpen(delay=10000){
     openInvitation(false);
   },delay);
 }
+function stopAutoScroll(byUser=false){
+  clearTimeout(autoScrollTimer);
+  cancelAnimationFrame(autoScrollRAF);
+  autoScrolling=false;
+  if(byUser)autoScrollStoppedByUser=true;
+}
+function stepAutoScroll(now){
+  if(!autoScrolling||!cover.hidden||motion.matches||document.querySelector('dialog[open]')){
+    stopAutoScroll(false);return;
+  }
+  const dt=Math.min(64,Math.max(0,now-(autoScrollLast||now)));
+  autoScrollLast=now;
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  if(window.scrollY>=max-2){stopAutoScroll(false);return}
+  window.scrollBy(0,dt*0.044);
+  autoScrollRAF=requestAnimationFrame(stepAutoScroll);
+}
+function scheduleAutoScroll(delay=5000){
+  if(motion.matches||autoScrollStoppedByUser)return;
+  clearTimeout(autoScrollTimer);
+  autoScrollTimer=setTimeout(()=>{
+    if(!cover.hidden||motion.matches||autoScrollStoppedByUser||document.querySelector('dialog[open]'))return;
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    if(window.scrollY>=max-2)return;
+    autoScrolling=true;
+    autoScrollLast=performance.now();
+    autoScrollRAF=requestAnimationFrame(stepAutoScroll);
+  },delay);
+}
+['wheel','touchstart','pointerdown'].forEach(ev=>{
+  window.addEventListener(ev,()=>{if(cover.hidden)stopAutoScroll(true)},{passive:true});
+});
+window.addEventListener('keydown',e=>{
+  if(cover.hidden&&['ArrowDown','ArrowUp','PageDown','PageUp','Space','Home','End'].includes(e.code))stopAutoScroll(true);
+});
 function showContent(){
   if(finished)return;
   clearTimeout(fallbackTimer);
@@ -339,6 +374,8 @@ function showContent(){
   startWatch();
   updateScrollFX();
   opening=false;
+  autoScrollStoppedByUser=false;
+  scheduleAutoScroll(5000);
 }
 function openInvitation(skip){
   if(opening){
@@ -462,12 +499,14 @@ function replay(){
   const sceneryImg=$('.scenery img'),greet=$('.greeting');
   if(sceneryImg)sceneryImg.style.transform='';
   if(greet){greet.style.transform='';greet.style.opacity=''}
+  stopAutoScroll(false);
+  autoScrollStoppedByUser=false;
   arrangePearls();setTension(0);
   pull.focus({preventScroll:true});
-  scheduleAutoOpen(10000);
+  scheduleAutoOpen(5000);
 }
 $$('.repeat').forEach(btn=>btn.onclick=replay);
-scheduleAutoOpen(10000);
+scheduleAutoOpen(5000);
 window.addEventListener('keydown',e=>{
   if(!cover.hidden&&e.key==='Escape'){e.preventDefault();openInvitation(true)}
 });
