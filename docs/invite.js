@@ -316,7 +316,7 @@ function burstGoldDust(cx,cy){
   }
   dustRAF=requestAnimationFrame(draw);
 }
-let autoOpenTimer=null,autoScrollTimer=null,autoScrollRAF=0,autoScrolling=false,autoScrollLast=0,autoScrollAccum=0,autoScrollStoppedByUser=false;
+let autoOpenTimer=null,autoScrollTimer=null,autoScrollRAF=0,autoScrolling=false,autoScrollStoppedByUser=false;
 let cachedMaxScroll=1;
 function measureMaxScroll(){
   cachedMaxScroll=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
@@ -334,23 +334,54 @@ function stopAutoScroll(byUser=false){
   clearTimeout(autoScrollTimer);
   cancelAnimationFrame(autoScrollRAF);
   autoScrolling=false;
-  autoScrollAccum=0;
   if(byUser)autoScrollStoppedByUser=true;
 }
-function stepAutoScroll(now){
+function buildScrollStops(){
+  measureMaxScroll();
+  const vh=window.innerHeight;
+  const stops=[0];
+  for(const sec of $$('#welcome,#date,#events,#moments,#venue,#rsvp')){
+    const top=Math.max(0,Math.min(cachedMaxScroll,Math.round(sec.getBoundingClientRect().top+window.scrollY)));
+    if(top>stops[stops.length-1]+vh*0.25)stops.push(top);
+    const h=sec.offsetHeight;
+    if(h>vh*1.32){
+      for(let off=vh*0.78;off<h-vh*0.45;off+=vh*0.78){
+        const sub=Math.min(cachedMaxScroll,Math.round(top+off));
+        if(sub>stops[stops.length-1]+vh*0.25)stops.push(sub);
+      }
+    }
+  }
+  if(cachedMaxScroll>stops[stops.length-1]+vh*0.18)stops.push(cachedMaxScroll);
+  return stops;
+}
+function easeInOutCubic(t){
+  return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+}
+function glideToNextStop(){
   if(!autoScrolling||!cover.hidden||motion.matches||document.querySelector('dialog[open]')){
     stopAutoScroll(false);return;
   }
-  const dt=Math.min(50,Math.max(0,now-(autoScrollLast||now)));
-  autoScrollLast=now;
-  if(window.scrollY>=cachedMaxScroll-2){stopAutoScroll(false);return}
-  autoScrollAccum+=dt*0.088;
-  const px=Math.floor(autoScrollAccum);
-  if(px>=1){
-    autoScrollAccum-=px;
-    window.scrollBy({top:px,behavior:'instant'});
+  const stops=buildScrollStops();
+  const curY=window.scrollY;
+  const target=stops.find(s=>s>curY+24);
+  if(target===undefined){stopAutoScroll(false);return}
+  const dist=target-curY;
+  const duration=Math.min(2000,Math.max(1150,dist*1.6));
+  const start=performance.now();
+  function frame(now){
+    if(!autoScrolling||!cover.hidden||motion.matches||document.querySelector('dialog[open]')){
+      stopAutoScroll(false);return;
+    }
+    const p=Math.min(1,(now-start)/duration);
+    window.scrollTo({top:Math.round(curY+dist*easeInOutCubic(p)),behavior:'instant'});
+    if(p<1){
+      autoScrollRAF=requestAnimationFrame(frame);
+    }else{
+      if(target>=cachedMaxScroll-2){stopAutoScroll(false);return}
+      autoScrollTimer=setTimeout(glideToNextStop,3200);
+    }
   }
-  autoScrollRAF=requestAnimationFrame(stepAutoScroll);
+  autoScrollRAF=requestAnimationFrame(frame);
 }
 function scheduleAutoScroll(delay=5000){
   if(motion.matches||autoScrollStoppedByUser)return;
@@ -360,9 +391,7 @@ function scheduleAutoScroll(delay=5000){
     measureMaxScroll();
     if(window.scrollY>=cachedMaxScroll-2)return;
     autoScrolling=true;
-    autoScrollAccum=0;
-    autoScrollLast=performance.now();
-    autoScrollRAF=requestAnimationFrame(stepAutoScroll);
+    glideToNextStop();
   },delay);
 }
 ['wheel','touchstart','pointerdown'].forEach(ev=>{
