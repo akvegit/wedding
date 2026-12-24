@@ -353,6 +353,17 @@ p.overline.events-day-label{
 .events-day .events-day-label{margin-top:0}
 .events-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8rem;margin:2rem 0 2.5rem}
 .events-grid.events-grid-two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:38rem;margin:1.8rem auto 2.6rem;padding-bottom:2.2rem;border-bottom:1px solid #dec19788}
+.events-subvenue{
+  max-width:34rem;
+  margin:-1.3rem auto 2.6rem;
+  padding:0 1rem 2rem;
+  border-bottom:1px solid #dec19788;
+  font:italic 500 clamp(1.02rem,1.55vw,1.18rem)/1.65 var(--serif);
+  color:var(--ink);
+  text-wrap:balance;
+}
+.events-subvenue strong{font-style:normal;font-weight:700;color:var(--wine)}
+.events-day:has(.events-subvenue) .events-grid.events-grid-two{border-bottom:0;padding-bottom:0;margin-bottom:1.9rem}
 html:not([data-side="bride"]) .bride-only{display:none!important}
 html[data-side="bride"] .groom-only{display:none!important}
 html:not([data-side="bride"]) .events-grid:not(.events-grid-two){grid-template-columns:repeat(3,minmax(0,1fr));max-width:58rem;margin-inline:auto}

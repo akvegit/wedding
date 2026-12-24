@@ -32,8 +32,8 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 if (brideFirst) {
   const intro=$('#familiesIntro');
   if(intro){
-    intro.innerHTML='We would love to have you and your family with us as we take our seven vows.';
-    intro.dataset.hi='अपने परिवारों के साथ हम आपको हमारे विवाह का साक्षी बनने और हमें आशीर्वाद देने के लिए आमंत्रित करते हैं।';
+    intro.innerHTML='<strong>Smt. Shakuntla Devi w/o Late Sh. Ramniwas Rohilla</strong><br>Requests the honour of your gracious presence on the occasion of the wedding ceremony of her loving Grand Daughter';
+    intro.dataset.hi='<strong>श्रीमती शकुंतला देवी धर्मपत्नी स्व. श्री रामनिवास रोहिल्ला</strong><br>अपनी प्रिय पौत्री के शुभ विवाह समारोह के पावन अवसर पर आपकी गरिमामयी उपस्थिति की सादर कामना करती हैं।';
   }
   $('.pair').prepend($('.bride'));
   $('.pair').append($('.groom'));
@@ -49,7 +49,6 @@ function languages(){
   $$('.second').forEach(el=>el.textContent=second);
   $$('.amp').forEach(el=>el.textContent=t('&','एवं'));
   document.title=first+t(' & ',' एवं ')+second+t(' · 18 January 2027',' · 18 जनवरी 2027');
-  if(brideFirst) $('#sign').textContent=t('The Rohilla & Lakhmara families','रोहिल्ला एवं लखमारा परिवार');
   $('#switchSide').href=inviteURL(!brideFirst);
   $('#switchSide').textContent=brideFirst?t('Groom’s invitation','वर पक्ष का निमंत्रण'):t('Bride’s invitation','वधू पक्ष का निमंत्रण');
   $('#pull').ariaLabel=t('Tap or pull to open your invitation','निमंत्रण खोलने के लिए दबाएँ या खींचें');

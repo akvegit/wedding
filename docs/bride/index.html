@@ -16,8 +16,8 @@
 <link rel="preload" href="../assets/bow.webp" as="image">
 <link rel="preload" href="../fonts/pinyon-script.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css">
-<script defer src="../invite.js"></script>
+<link rel="stylesheet" href="../style.css?v=22">
+<script defer src="../invite.js?v=22"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
@@ -103,7 +103,7 @@
       <div class="families">
         <svg class="ganesh" aria-hidden="true"><use href="#ganesha"/></svg>
         <p class="bless" lang="hi">शिव-पार्वती के आशीर्वाद से,<br>दो आत्माएँ, एक अटूट बंधन।</p>
-        <p class="intro" id="familiesIntro" data-hi="&lt;strong&gt;श्रीमती शारदा वर्मा एवं श्री बाबू लाल वर्मा&lt;/strong&gt;&lt;br&gt;अपने प्रिय पौत्र के शुभ विवाह समारोह के पावन अवसर पर आपकी गरिमामयी उपस्थिति एवं आशीर्वाद की सादर कामना करते हैं।"><strong>Smt. Sharda Verma &amp; Sh. Babu Lal Verma</strong><br>Request the honour of your gracious presence and blessings on the auspicious occasion of the Wedding Ceremony of their beloved grandson.</p>
+        <p class="intro" id="familiesIntro" data-hi="&lt;strong&gt;श्रीमती शकुंतला देवी धर्मपत्नी स्व. श्री रामनिवास रोहिल्ला&lt;/strong&gt;&lt;br&gt;अपनी प्रिय पौत्री के शुभ विवाह समारोह के पावन अवसर पर आपकी गरिमामयी उपस्थिति की सादर कामना करती हैं।"><strong>Smt. Shakuntla Devi w/o Late Sh. Ramniwas Rohilla</strong><br>Requests the honour of your gracious presence on the occasion of the wedding ceremony of her loving Grand Daughter</p>
         <div class="pair">
           <div class="groom"><h3 data-hi="आकाश">Akash</h3><p data-hi="सुपुत्र">Son of</p><strong data-hi="श्रीमती पूजा वर्मा एवं श्री त्रिभुवन वर्मा">Smt. Pooja Verma &amp; Sh. Tribhuwan Verma</strong></div>
           <div class="ornament"><svg><use href="#lotus"/></svg></div>
@@ -133,8 +133,16 @@
   </section>
   <section id="events" class="events section">
     <div class="wrap">
-      <p class="overline" data-hi="सोमवार · 18 जनवरी 2027">Monday · 18 January 2027</p>
       <h2 class="title" data-hi="विवाह कार्यक्रम">The <em>celebrations</em></h2>
+      <div class="events-day bride-only">
+        <p class="overline events-day-label" data-hi="रविवार · 17 जनवरी 2027">Sunday · 17 January 2027</p>
+        <div class="events-grid events-grid-two">
+          <article data-animate><div class="fan" aria-hidden="true"></div><h3 data-hi="दोपहर भोज">Lunch</h3><p data-hi="दोपहर 1:00 बजे">1:00 PM</p></article>
+          <article data-animate><div class="fan" aria-hidden="true"></div><h3 data-hi="मेहंदी एवं महिला संगीत">Mehndi &amp; Ladies Sangeet</h3><p data-hi="सायं 7:00 बजे">7:00 PM</p></article>
+        </div>
+        <p class="events-subvenue" data-hi="&lt;strong&gt;स्थान: श्री कृष्ण यादव धर्मशाला&lt;/strong&gt;&lt;br&gt;सब्ज़ी मंडी के सामने, गुड़गाँव रोड, झज्जर - 124103 (हरियाणा)"><strong>At: Shri Krishna Yadav Dharamshala</strong><br>Opp. Subzi Mandi, Gurgaon Road, Jhajjar - 124103 (Haryana)</p>
+      </div>
+      <p class="overline events-day-label" data-hi="सोमवार · 18 जनवरी 2027">Monday · 18 January 2027</p>
       <div class="events-grid">
         <article data-animate><div class="fan" aria-hidden="true"></div><h3 data-hi="प्रीति भोज">Dinner</h3><p data-hi="शाम 7:15 बजे">7:15 PM</p></article>
         <article data-animate><div class="fan" aria-hidden="true"></div><h3 data-hi="बारात स्वागत">Reception of Barat</h3><p data-hi="रात्रि 8:15 बजे">8:15 PM</p></article>
@@ -168,8 +176,8 @@
     <p class="rsvp-heading" data-hi="स्नेह निमंत्रण · R.S.V.P.">RSVP</p>
     <div class="rsvp-list" id="rsvpList"></div>
     <footer><div class="ornament"><svg><use href="#lotus"/></svg></div>
-      <p data-hi="आपके स्वागत के लिए उत्सुक">With love from</p>
-      <strong id="sign">The Rohilla &amp; Lakhmara families</strong>
+      <p data-hi="सादर शुभकामनाओं सहित :">With Best Compliments from :</p>
+      <p class="compliments" id="sign" data-hi="श्री रमेश रोहिल्ला, समस्त रोहिल्ला परिवार, रिश्तेदार एवं मित्रगण">Sh. Ramesh Rohilla, All Rohilla Family, Relatives &amp; Friends</p>
       <!-- <button class="repeat" data-hi="निमंत्रण फिर से खोलें">Replay invitation</button> -->
     </footer>
   </section>
