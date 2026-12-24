@@ -382,7 +382,7 @@ html:not([data-side="bride"]) .events-grid:not(.events-grid-two){grid-template-c
 .moment:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--gold),0 22px 44px #642b232b}
 .snapshot,.drape{position:absolute;inset:0}
 .snapshot{background:url(assets/moments.webp) no-repeat;background-size:304% auto;transition:transform .75s var(--ease)}
-.shot-0{background-position:.32% center}.shot-1{background-position:50% center}.shot-2{background-position:99.7% center}
+.shot-0{background:url(assets/couple-moment.webp) center 28%/cover no-repeat}.shot-1{background-position:50% center}.shot-2{background-position:99.7% center}
 .moment:hover .snapshot{transform:scale(1.05)}
 .drape{inset:-10% 0 0;background:linear-gradient(#fff2,transparent),url(assets/curtain.webp) center/100% 100%;box-shadow:0 7px 9px #54211647;transition:transform 1.52s .12s cubic-bezier(.5,.09,.25,1)}
 .drape:before,.drape:after{content:"";position:absolute;top:0;height:15%;width:2px;background:linear-gradient(90deg,#bd863f,#ffecb2);box-shadow:1px 0 2px #6e32134d;left:12%}

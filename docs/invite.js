@@ -720,7 +720,7 @@ window.addEventListener('scroll',()=>{
 },{passive:true});
 // Ceremony photographs
 let photoIndex=0;
-const photoNames=()=>t(['Bridal juttis','Mehndi','The sacred fire'],['दुल्हन की जूतियाँ','मेहंदी','पवित्र अग्नि']);
+const photoNames=()=>t(['The couple','Mehndi','The sacred fire'],['वर-वधू','मेहंदी','पवित्र अग्नि']);
 const viewer=$('#viewer');
 function showPhoto(i){
   photoIndex=(i+3)%3;
